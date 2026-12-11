@@ -1038,6 +1038,8 @@ class SubcontractingReceipt(SubcontractingController):
 				)
 			)
 
+		remarks = self.get("remarks") or _("Accounting Entry for Stock")
+
 		for item in self.items:
 			if flt(item.rate) and flt(item.qty):
 				if warehouse_account is not None:
@@ -1059,7 +1061,6 @@ class SubcontractingReceipt(SubcontractingController):
 						supplier_warehouse_details = warehouse_account[self.supplier_warehouse]
 
 					supplier_warehouse_account = supplier_warehouse_details.get("account")
-					remarks = self.get("remarks") or _("Accounting Entry for Stock")
 
 					# Accepted Warehouse Account (Debit)
 					self.add_gl_entry(

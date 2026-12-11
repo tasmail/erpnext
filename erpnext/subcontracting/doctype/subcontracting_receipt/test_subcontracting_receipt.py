@@ -1469,6 +1469,55 @@ class TestSubcontractingReceipt(FrappeTestCase):
 		over_return.items[0].qty = -2
 		self.assertRaises(StockOverReturnError, over_return.save)
 
+	def test_return_of_rejected_qty_of_a_receipt_with_additional_costs_makes_the_gl_entries(self):
+		"""No row of the return has both a rate and a qty, so the remarks of the entries must not depend on a row
+		of the loop: submit used to raise UnboundLocalError ("remarks") when the receipt has additional costs."""
+		from erpnext.stock.doctype.warehouse.test_warehouse import create_warehouse
+		from erpnext.subcontracting.doctype.subcontracting_receipt.subcontracting_receipt import (
+			make_subcontract_return_against_rejected_warehouse,
+		)
+
+		frappe.db.set_single_value("Stock Settings", "use_serial_batch_fields", 0)
+		sco = get_subcontracting_order(
+			company="_Test Company with perpetual inventory",
+			warehouse="Stores - TCP1",
+			supplier_warehouse="Work In Progress - TCP1",
+		)
+		rm_items = get_rm_items(sco.supplied_items)
+		itemwise_details = make_stock_in_entry(rm_items=rm_items)
+		make_stock_transfer_entry(
+			sco_no=sco.name,
+			rm_items=rm_items,
+			itemwise_details=copy.deepcopy(itemwise_details),
+		)
+		scr = make_subcontracting_receipt(sco.name)
+		scr.items[0].qty = scr.items[0].qty - 2
+		scr.items[0].rejected_qty = 2
+		scr.items[0].rejected_warehouse = create_warehouse(
+			"_Test SCR GL Rejected Warehouse", company="_Test Company with perpetual inventory"
+		)
+		scr.append(
+			"additional_costs",
+			{
+				"expense_account": "Expenses Included In Valuation - TCP1",
+				"description": "Test Additional Costs",
+				"amount": 100,
+				"base_amount": 100,
+			},
+		)
+		scr.save()
+		scr.submit()
+
+		scr_return = make_subcontract_return_against_rejected_warehouse(scr.name)
+		self.assertTrue(scr_return.additional_costs)
+		# the rejected pieces carry no valuation rate: no row has both a rate and a qty
+		scr_return.items[0].rate = 0
+
+		scr_return.submit()
+
+		self.assertEqual(scr_return.docstatus, 1)
+		frappe.db.set_single_value("Stock Settings", "use_serial_batch_fields", 1)
+
 	def test_rejected_return_is_capped_by_the_returned_qty(self):
 		from erpnext.stock.doctype.warehouse.test_warehouse import create_warehouse
 		from erpnext.subcontracting.doctype.subcontracting_receipt.subcontracting_receipt import (
