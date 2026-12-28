@@ -5078,7 +5078,7 @@
 						]
 					}
 				],
-				"*": [
+				"sales_tax_templates": [
 					{
 						"title": "Ukraine Tax",
 						"is_default": 0,
@@ -5087,6 +5087,21 @@
 								"account_head": {
 									"account_name": "VAT",
 									"account_number": "6431",
+									"tax_rate": 20.00
+								}
+							}
+						]
+					}
+				],
+				"purchase_tax_templates": [
+					{
+						"title": "Ukraine Tax",
+						"is_default": 0,
+						"taxes": [
+							{
+								"account_head": {
+									"account_name": "Очікуваний податковий кредит з ПДВ",
+									"account_number": "6442",
 									"tax_rate": 20.00
 								}
 							}
