@@ -5062,9 +5062,67 @@
 	},
 
 	"Ukraine": {
-		"Ukraine Tax": {
-			"account_name": "VAT",
-			"tax_rate": 20.00
+		"chart_of_accounts": {
+			"План рахунків (наказ Мінфіну № 291)": {
+				"item_tax_templates": [
+					{
+						"title": "Ukraine Tax",
+						"taxes": [
+							{
+								"tax_type": {
+									"account_name": "VAT",
+									"account_number": "6431",
+									"tax_rate": 20.00
+								}
+							}
+						]
+					}
+				],
+				"*": [
+					{
+						"title": "Ukraine Tax",
+						"is_default": 0,
+						"taxes": [
+							{
+								"account_head": {
+									"account_name": "VAT",
+									"account_number": "6431",
+									"tax_rate": 20.00
+								}
+							}
+						]
+					}
+				]
+			},
+			"*": {
+				"item_tax_templates": [
+					{
+						"title": "Ukraine Tax",
+						"taxes": [
+							{
+								"tax_type": {
+									"account_name": "VAT",
+									"tax_rate": 20.00
+								}
+							}
+						]
+					}
+				],
+				"*": [
+					{
+						"title": "Ukraine Tax",
+						"is_default": 0,
+						"taxes": [
+							{
+								"account_head": {
+									"account_name": "VAT",
+									"tax_rate": 20.00
+								}
+							}
+						]
+					}
+				]
+			}
 		}
 	},
 
