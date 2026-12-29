@@ -1776,7 +1776,8 @@ def get_coa(doctype, parent, is_root=None, chart=None):
 	chart = chart if chart else frappe.flags.chart
 	frappe.flags.chart = chart
 
-	parent = None if parent == _("All Accounts") else parent
+	# the tree sends its root label in the wizard language, while the server may still be on English
+	parent = None if frappe.sbool(is_root) or parent == _("All Accounts") else parent
 	accounts = build_tree_from_json(chart)  # returns alist of dict in a tree render-able form
 
 	# filter out to show data for the selected node only

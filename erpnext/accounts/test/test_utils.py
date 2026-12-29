@@ -11,6 +11,7 @@ from erpnext.accounts.party import get_party_shipping_address
 from erpnext.accounts.utils import (
 	get_account_balances_coa,
 	get_balance_on,
+	get_coa,
 	get_company_default,
 	get_currency_precision,
 	get_future_stock_vouchers,
@@ -248,3 +249,10 @@ class TestUtils(ERPNextTestSuite):
 			get_company_default("_Test Company", "cost_center"),
 			frappe.db.get_value("Company", "_Test Company", "cost_center"),
 		)
+
+	def test_get_coa_recognises_the_root_by_is_root(self):
+		roots = get_coa("Account", "All Accounts", chart="Standard")
+		self.assertTrue(roots)
+		# frappe.ui.Tree labels the root in the user's language and sends is_root with it
+		self.assertEqual(get_coa("Account", "Усі рахунки", is_root="true", chart="Standard"), roots)
+		self.assertEqual(get_coa("Account", "Усі рахунки", is_root="false", chart="Standard"), [])
