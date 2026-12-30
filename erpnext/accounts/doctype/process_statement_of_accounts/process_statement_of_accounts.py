@@ -90,13 +90,16 @@ class ProcessStatementOfAccounts(Document):
 		self.validate_company_for_table("Project")
 
 		if not self.subject:
-			self.subject = "Statement Of Accounts for {{ customer.customer_name }}"
+			self.subject = _("Statement Of Accounts for {0}").format("{{ customer.customer_name }}")
 		if not self.body:
 			if self.report == "General Ledger":
-				body_str = " from {{ doc.from_date }} to {{ doc.to_date }}."
+				self.body = _("Hello {0},<br>PFA your Statement Of Accounts from {1} to {2}.").format(
+					"{{ customer.customer_name }}", "{{ doc.from_date }}", "{{ doc.to_date }}"
+				)
 			else:
-				body_str = " until {{ doc.posting_date }}."
-			self.body = "Hello {{ customer.customer_name }},<br>PFA your Statement Of Accounts" + body_str
+				self.body = _("Hello {0},<br>PFA your Statement Of Accounts until {1}.").format(
+					"{{ customer.customer_name }}", "{{ doc.posting_date }}"
+				)
 		if not self.pdf_name:
 			self.pdf_name = "{{ customer.customer_name }}"
 

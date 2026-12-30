@@ -16,7 +16,7 @@
  "message_type": "HTML",
  "method": "",
  "minutes_offset": 0,
- "modified": "2026-02-23 17:41:43.982194",
+ "modified": "2026-12-30 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Manufacturing",
  "name": "Material Request Receipt Notification",
@@ -29,6 +29,6 @@
  "send_system_notification": 0,
  "send_to_all_assignees": 0,
  "sender_email": "",
- "subject": "{{ doc.name }} has been received",
+ "subject": "{{ _(\"{0} has been received\").format(doc.name) }}",
  "value_changed": "status"
 }
