@@ -3,6 +3,7 @@
 
 
 import frappe
+from frappe import _
 from frappe.model.document import Document
 from frappe.utils import add_days, today
 
@@ -91,32 +92,21 @@ def email_sending(
 	update,
 	holiday_today,
 ):
-	msg = (
-		"<p>Project Name: "
-		+ project_name
-		+ "</p><p>Frequency: "
-		+ " "
-		+ str(frequency)
-		+ "</p><p>Update Reminder:"
-		+ " "
-		+ str(date_start)
-		+ "</p><p>Expected Date End:"
-		+ " "
-		+ str(date_end)
-		+ "</p><p>Percent Progress:"
-		+ " "
-		+ str(progress)
-		+ "</p><p>Number of Updates:"
-		+ " "
-		+ str(len(update))
-		+ "</p>"
-		+ "</p><p>Number of drafts:"
-		+ " "
-		+ str(number_of_drafts)
-		+ "</p>"
+	msg = "".join(
+		f"<p>{label}: {value}</p>"
+		for label, value in (
+			(_("Project Name"), project_name),
+			(_("Frequency"), frequency),
+			(_("Update Reminder"), date_start),
+			(_("Expected Date End"), date_end),
+			(_("Percent Progress"), progress),
+			(_("Number of Updates"), len(update)),
+			(_("Number of drafts"), number_of_drafts),
+		)
 	)
-	msg += """</u></b></p><table class='table table-bordered'><tr>
-                <th>Project ID</th><th>Date Updated</th><th>Time Updated</th></tr>"""
+	msg += "<table class='table table-bordered'><tr><th>{}</th><th>{}</th><th>{}</th></tr>".format(
+		_("Project ID"), _("Date Updated"), _("Time Updated")
+	)
 	for updates in update:
 		msg += (
 			"<tr><td>"
@@ -137,6 +127,6 @@ def email_sending(
 			limit_page_length=0,  # every project member must be reminded, not just the first page
 		)
 		for user in recipients:
-			frappe.sendmail(recipients=[user], subject=frappe._(project_name + " " + "Summary"), message=msg)
+			frappe.sendmail(recipients=[user], subject=_("{0} Summary").format(project_name), message=msg)
 	else:
 		pass
