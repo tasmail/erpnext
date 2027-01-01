@@ -73,7 +73,7 @@
 				company_address.address_line1 or "" }}<br />
 				{% if company_address.address_line2 %} {{ company_address.address_line2 }}<br />
 				{% endif %} {{ company_address.city or "" }}, {{ company_address.state or "" }} {{
-				company_address.pincode or "" }}, {{ company_address.country or ""}}<br />
+				company_address.pincode or "" }}, {{ _(company_address.country) if company_address.country else "" }}<br />
 				{% endif %}
 			</td>
 
@@ -83,7 +83,7 @@
 				frappe.db.get_value("Company", doc.company, "phone_no") %}
 
 				<div class="invoice-info">
-					<span class="invoice-label">{{ doc.doctype }}</span>
+					<span class="invoice-label">{{ _(doc.doctype) }}</span>
 					<span>{{ doc.name }}</span>
 				</div>
 				{% if website %}

@@ -90,14 +90,14 @@
 					%} {{ company_address.address_line1 or "" }}<br />
 					{% if company_address.address_line2 %} {{ company_address.address_line2 }}<br />
 					{% endif %} {{ company_address.city or "" }}, {{ company_address.state or "" }} {{
-					company_address.pincode or "" }}, {{ company_address.country or ""}}<br />
+					company_address.pincode or "" }}, {{ _(company_address.country) if company_address.country else "" }}<br />
 					{% endif %}
 				</div>
 			</td>
 
 			<td style="vertical-align: top">
 				<div style="height: 90px; margin-bottom: 10px; text-align: right">
-					<div class="invoice-title">{{ doc.doctype }}</div>
+					<div class="invoice-title">{{ _(doc.doctype) }}</div>
 					<div class="invoice-number">{{ doc.name }}</div>
 					<br />
 				</div>

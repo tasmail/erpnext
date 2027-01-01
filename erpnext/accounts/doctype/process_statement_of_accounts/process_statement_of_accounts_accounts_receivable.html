@@ -232,7 +232,7 @@
 					<td style="text-align: right">{{ data[i]["age"] }}</td>
 					<td>
 						{% if not(filters.show_future_payments) %}
-							{{ data[i]["voucher_type"] }}
+							{{ _(data[i]["voucher_type"]) }}
 							<br>
 						{% endif %}
 						{{ data[i]["voucher_no"] }}

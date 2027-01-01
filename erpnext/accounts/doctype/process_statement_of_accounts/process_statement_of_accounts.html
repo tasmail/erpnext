@@ -48,7 +48,7 @@
 			<tr>
 			{% if(row.posting_date) %}
 				<td>{{ frappe.format(row.posting_date, 'Date') }}</td>
-				<td>{{ row.voucher_type }}
+				<td>{{ _(row.voucher_type) }}
 					<br>{{ row.voucher_no }}
 					{% if not (filters.party or filters.account) %}
 						{{ row.party or row.account }}
