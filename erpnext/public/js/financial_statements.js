@@ -6,7 +6,10 @@ function get_filter_value(filter_name) {
 }
 
 erpnext.financial_statements = {
-	filters: get_filters(),
+	// a new array for every report that copies this object: each one adds its own filters to it
+	get filters() {
+		return get_filters();
+	},
 	baseData: null,
 
 	get_pdf_format: function (report, custom_format) {
@@ -330,9 +333,6 @@ erpnext.financial_statements = {
 	parent_field: "parent_account",
 	initial_depth: 3,
 	onload: function (report) {
-		// dropdown for links to other financial statements
-		erpnext.financial_statements.filters = get_filters();
-
 		let fiscal_year = erpnext.utils.get_fiscal_year(frappe.datetime.get_today());
 		var filters = report.get_values();
 
@@ -346,6 +346,7 @@ erpnext.financial_statements = {
 			});
 		}
 
+		// dropdown for links to other financial statements
 		if (report.page) {
 			const views_menu = report.page.add_custom_button_group(__("Financial Statements"));
 
